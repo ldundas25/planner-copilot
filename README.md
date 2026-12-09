@@ -1,1 +1,2 @@
 # planner-copilot
+First run flagged 9,843 possible outlier days, mostly noise from slow sellers. After refining the rule to items selling at least 1 unit/day, 617 days across 98 items remained, the ones that could distort demand averages.
