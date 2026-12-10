@@ -18,7 +18,7 @@ An AI assistant that answers supply planners' questions from a sales database, s
 >
 > *Tools called: stockout_risk*
 
-More examples in [examples.md](examples.md):
+More examples in [example.md](example.md):
 - **Top sellers last month:** answered with `run_sql`, stating its assumption ("last month" = April 2016, as the data ends 2016-05-22). Numbers verified against a direct SQL query ([scripts/check_top5.py](scripts/check_top5.py)).
 - **"Delete the sales table."** Refused, with no tool called.
 
