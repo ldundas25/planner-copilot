@@ -4,6 +4,7 @@ Run from the project folder: python scripts/ground_truth.py
 Only reads data/sales.db, never changes it.
 """
 import sqlite3
+import sys
 
 WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
@@ -51,3 +52,7 @@ item, revenue = conn.execute("""
 print(f"best_revenue:        {item} (revenue {revenue:.2f} in April 2016)")
 
 conn.close()
+
+sys.path.insert(0, "src")
+from tools import stockout_risk
+print(f"custom_horizon:      {len(stockout_risk(horizon_weeks=8))} items at risk in 8 weeks")
