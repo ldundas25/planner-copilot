@@ -54,8 +54,15 @@ def make_inventory(sales: list[tuple]) -> list[tuple]:
     """Return SIMULATED inventory rows per item.
 
     SIMULATED DATA: stock_on_hand, lead_time_days and safety_stock are NOT real.
-    They are random (fixed seed), scaled to each item's recent demand so that
-    some items end up at stockout risk.
+    They are random (fixed seed), scaled to each item's recent demand (average
+    daily units over the last 28 days) so that some items end up at stockout risk.
+
+    Chosen ranges (in days of recent demand):
+    - stock_on_hand: 20 to 90 days. A retailer typically holds a few weeks to a
+      few months of cover; the low end is below the 4-week planning horizon
+      plus buffer, so a minority of items run short.
+    - safety_stock: 2 to 10 days, a small buffer on top of cycle stock.
+    - lead_time_days: 7 to 21 days.
     """
     rng = random.Random(SEED)
     items = sorted({s[0] for s in sales})
@@ -70,7 +77,7 @@ def make_inventory(sales: list[tuple]) -> list[tuple]:
         avg_demand = recent[item_id] / DEMAND_WINDOW
         inventory.append((
             item_id,
-            math.ceil(avg_demand * rng.uniform(3, 40)),  # stock_on_hand
+            math.ceil(avg_demand * rng.uniform(20, 90)),  # stock_on_hand
             rng.randint(7, 21),  # lead_time_days
             math.ceil(avg_demand * rng.uniform(2, 10)),  # safety_stock
         ))
